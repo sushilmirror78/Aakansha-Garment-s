@@ -1,0 +1,37 @@
+{
+  "name": "aakansha-garments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aakansha Garment's — Complete Garments E-Commerce & Store Management Platform (Geedam, Dantewada, Chhattisgarh)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@aakansha/api & npm run dev --workspace=@aakansha/web",
+    "dev:api": "npm run dev --workspace=@aakansha/api",
+    "dev:web": "npm run dev --workspace=@aakansha/web",
+    "build": "npm run build --workspace=@aakansha/shared && npm run build --workspace=@aakansha/validation && npm run build --workspace=@aakansha/api && npm run build --workspace=@aakansha/web",
+    "build:packages": "npm run build --workspace=@aakansha/shared && npm run build --workspace=@aakansha/validation",
+    "build:api": "npm run build --workspace=@aakansha/api",
+    "build:web": "npm run build --workspace=@aakansha/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace=@aakansha/api",
+    "db:generate": "prisma generate --schema=database/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=database/prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema=database/prisma/schema.prisma",
+    "db:seed": "npx tsx database/prisma/seed.ts",
+    "db:studio": "prisma studio --schema=database/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

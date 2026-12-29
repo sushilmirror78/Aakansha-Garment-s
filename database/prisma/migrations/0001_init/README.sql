@@ -1,0 +1,4 @@
+-- Aakansha Garment's Initial Schema Note
+-- Run `npm run db:migrate` (or `prisma migrate deploy`) against your PostgreSQL database
+-- to generate and apply the full DDL directly from database/prisma/schema.prisma.
+-- See docs/DATABASE.md for complete ER summary and setup steps.
